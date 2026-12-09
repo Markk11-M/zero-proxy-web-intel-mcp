@@ -1,0 +1,57 @@
+{
+  "name": "zero-proxy-web-intel-mcp",
+  "version": "1.0.0",
+  "description": "Zero-proxy web intelligence & document automation MCP server wrapping 9 production Apify Actors (ATS job tracking, screenshots/PDF, autocomplete, Whisper transcription, RSS monitoring, tech stack/DNS/SSL/RDAP, bulk downloads, PDF-to-Markdown, sitemap & broken link checks).",
+  "license": "MIT",
+  "type": "module",
+  "main": "build/index.js",
+  "bin": {
+    "zero-proxy-web-intel-mcp": "./build/index.js"
+  },
+  "files": [
+    "build",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "apify",
+    "web-intelligence",
+    "pdf-to-markdown",
+    "rag",
+    "ats-jobs",
+    "tech-stack",
+    "dns",
+    "screenshot",
+    "whisper",
+    "rss",
+    "seo",
+    "broken-links",
+    "n8n",
+    "claude"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Markk11-M/zero-proxy-web-intel-mcp.git"
+  },
+  "scripts": {
+    "build": "tsc && chmod +x build/index.js",
+    "typecheck": "tsc --noEmit",
+    "start": "node build/index.js",
+    "prepare": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "apify-client": "^2.12.6",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}

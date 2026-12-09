@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Markk11-M/zero-proxy-web-intel-mcp",
+  "title": "Zero-Proxy Web Intelligence & Document Automation MCP",
+  "description": "9 zero-proxy web intelligence, SEO, RAG document, media transcription, and change-monitoring tools backed by flat pay-per-event Apify Actors with built-in spend caps.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/Markk11-M/zero-proxy-web-intel-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "zero-proxy-web-intel-mcp",
+      "version": "1.0.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "APIFY_TOKEN",
+          "description": "Your Apify personal API token from https://console.apify.com/settings/integrations",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "MCP_DEFAULT_MAX_CHARGE_USD",
+          "description": "Optional global override for per-call maxTotalChargeUsd safety cap (default varies by tool, $0.25-$1.00).",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "number"
+        }
+      ]
+    }
+  ]
+}
