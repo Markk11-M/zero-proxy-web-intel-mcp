@@ -609,3 +609,54 @@ export const checkSitemapBrokenLinksSchema = {
     .describe("Per-URL or sitemap fetch timeout in seconds (5-30)."),
   ...safetyControlsShape,
 };
+
+
+export const monitorWebsiteChangesSchema = {
+  urls: z
+    .array(z.string().url())
+    .min(1)
+    .max(500)
+    .describe("Public http(s) URLs to monitor for text, pricing, policy, or changelog changes (1-500)."),
+  monitorId: z
+    .string()
+    .default("default")
+    .describe("Namespace for persistent snapshots in Key-Value Store (1-64 alphanumeric, dash, or underscore characters)."),
+  includeSelector: z
+    .string()
+    .default("")
+    .describe("Optional CSS selector to restrict monitoring to specific elements (e.g. 'main', '#pricing')."),
+  excludeSelectors: z
+    .array(z.string())
+    .default([])
+    .describe("Optional CSS selectors to strip before diffing (e.g. ['nav', 'footer', '.cookie-banner'])."),
+  ignoreRegexPatterns: z
+    .array(z.string())
+    .default([])
+    .describe("Optional regex patterns stripped from extracted text before diffing (e.g. timestamps or build hashes)."),
+  minChangePercent: z
+    .number()
+    .min(0)
+    .max(100)
+    .default(0)
+    .describe("Minimum change percentage (0-100) required to classify a page as 'changed'."),
+  onlyEmitChanges: z
+    .boolean()
+    .default(false)
+    .describe("Emit only changed pages to the dataset when true."),
+  resetBaseline: z
+    .boolean()
+    .default(false)
+    .describe("Overwrite stored snapshots with the current fetch."),
+  includeUnifiedDiff: z
+    .boolean()
+    .default(true)
+    .describe("Include unified line diff and added/removed lines in output items."),
+  maxUrls: z
+    .number()
+    .int()
+    .min(1)
+    .max(500)
+    .default(100)
+    .describe("Maximum unique URLs to check in a single run (1-500)."),
+  ...safetyControlsShape,
+};

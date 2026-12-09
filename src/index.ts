@@ -12,6 +12,7 @@ import {
   extractPdfToMarkdownSchema,
   monitorAtsJobsSchema,
   monitorRssAtomFeedsSchema,
+  monitorWebsiteChangesSchema,
   transcribeAudioPodcastSchema,
 } from "./schemas.js";
 
@@ -213,6 +214,27 @@ function createServer(): McpServer {
       )
   );
 
+  server.registerTool(
+    "monitor_website_changes",
+    {
+      title: ACTORS.monitor_website_changes.title,
+      description:
+        "Monitor up to 500 public web pages for text, pricing, Terms of Service, Privacy Policy, and changelog updates using persistent snapshots, CSS selector targeting, regex noise stripping, and structured line-by-line unified diffs with zero proxies.",
+      inputSchema: monitorWebsiteChangesSchema,
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: true,
+      },
+    },
+    async (args) =>
+      executeActorTool(
+        ACTORS.monitor_website_changes,
+        args as unknown as Record<string, unknown>
+      )
+  );
+
   return server;
 }
 
@@ -233,7 +255,7 @@ async function main(): Promise<void> {
 
   await server.connect(transport);
   process.stderr.write(
-    `[${SERVER_NAME}] v${SERVER_VERSION} ready on stdio (9 tools registered)\n`
+    `[${SERVER_NAME}] v${SERVER_VERSION} ready on stdio (10 tools registered)\n`
   );
 }
 

@@ -102,6 +102,16 @@ export const ACTORS: Record<string, ActorToolConfig> = {
     defaultRunTimeoutSecs: 300,
     defaultMemoryMbytes: 256,
   },
+  monitor_website_changes: {
+    toolName: "monitor_website_changes",
+    actorId: "bGrDYzJksKGCZBTf1",
+    actorSlug: "website-change-diff-monitor",
+    title: "Website Change Monitor — Pricing, Legal & Page Diff API",
+    pricingSummary: "$0.001/page ($1.00/1k; failed/SSRF URLs free)",
+    defaultMaxTotalChargeUsd: 0.5,
+    defaultRunTimeoutSecs: 240,
+    defaultMemoryMbytes: 256,
+  },
 };
 
 const MAX_RESPONSE_CHARS = 180_000;
