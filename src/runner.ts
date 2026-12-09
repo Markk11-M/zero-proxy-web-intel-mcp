@@ -112,6 +112,16 @@ export const ACTORS: Record<string, ActorToolConfig> = {
     defaultRunTimeoutSecs: 240,
     defaultMemoryMbytes: 256,
   },
+  audit_wcag_accessibility: {
+    toolName: "audit_wcag_accessibility",
+    actorId: "x6IcMMfV7EeapvPiP",
+    actorSlug: "wcag-accessibility-bulk-auditor",
+    title: "WCAG 2.2, EAA & ADA Accessibility Bulk Auditor (axe-core)",
+    pricingSummary: "$0.002/page ($2.00/1k; failed/SSRF URLs free)",
+    defaultMaxTotalChargeUsd: 0.5,
+    defaultRunTimeoutSecs: 300,
+    defaultMemoryMbytes: 1024,
+  },
 };
 
 const MAX_RESPONSE_CHARS = 180_000;

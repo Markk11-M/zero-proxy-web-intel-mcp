@@ -5,6 +5,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { ACTORS, executeActorTool } from "./runner.js";
 import {
   analyzeWebsiteTechStackDnsSchema,
+  auditWcagAccessibilitySchema,
   bulkDownloadFilesImagesSchema,
   captureWebsiteScreenshotPdfSchema,
   checkSitemapBrokenLinksSchema,
@@ -235,6 +236,27 @@ function createServer(): McpServer {
       )
   );
 
+  server.registerTool(
+    "audit_wcag_accessibility",
+    {
+      title: ACTORS.audit_wcag_accessibility.title,
+      description:
+        "Bulk-audit up to 200 public URLs or XML sitemaps for WCAG 2.2 (A/AA/AAA), EU Accessibility Act (EAA), and US ADA compliance using real headless Chromium and vendored axe-core 4.14 with flat per-page pricing.",
+      inputSchema: auditWcagAccessibilitySchema,
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: true,
+      },
+    },
+    async (args) =>
+      executeActorTool(
+        ACTORS.audit_wcag_accessibility,
+        args as unknown as Record<string, unknown>
+      )
+  );
+
   return server;
 }
 
@@ -255,7 +277,7 @@ async function main(): Promise<void> {
 
   await server.connect(transport);
   process.stderr.write(
-    `[${SERVER_NAME}] v${SERVER_VERSION} ready on stdio (10 tools registered)\n`
+    `[${SERVER_NAME}] v${SERVER_VERSION} ready on stdio (11 tools registered)\n`
   );
 }
 

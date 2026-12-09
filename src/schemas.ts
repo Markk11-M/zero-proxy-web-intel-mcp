@@ -660,3 +660,36 @@ export const monitorWebsiteChangesSchema = {
     .describe("Maximum unique URLs to check in a single run (1-500)."),
   ...safetyControlsShape,
 };
+
+
+export const auditWcagAccessibilitySchema = {
+  urls: z
+    .array(z.string().url())
+    .min(1)
+    .max(200)
+    .describe("Public http(s) page URLs (mode='urls') or domain/sitemap seeds (mode='sitemap'), up to 200."),
+  mode: z
+    .enum(["urls", "sitemap"])
+    .default("urls")
+    .describe("'urls' audits exact URLs; 'sitemap' discovers robots.txt / XML sitemaps first."),
+  standards: z
+    .array(z.string())
+    .default(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+    .describe("axe-core WCAG / EAA / ADA rule tags to evaluate."),
+  viewport: z
+    .enum(["desktop", "mobile"])
+    .default("desktop")
+    .describe("Browser viewport preset ('desktop' 1440x900 or 'mobile' 390x844)."),
+  onlyEmitViolations: z
+    .boolean()
+    .default(false)
+    .describe("When true, omit clean pages with zero violations."),
+  maxUrls: z
+    .number()
+    .int()
+    .min(1)
+    .max(200)
+    .default(50)
+    .describe("Maximum unique pages to audit in a single run (1-200)."),
+  ...safetyControlsShape,
+};
